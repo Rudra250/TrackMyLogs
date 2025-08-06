@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }} – TrackMyLogs</title>
+    <meta charset="utf-8">
+    <style>
+      body{font-family:Arial, sans-serif;text-align:center;padding:60px}
+      .box{border:1px solid #ddd;border-radius:8px;max-width:420px;margin:auto;padding:40px}
+      h1{color:{% if status == "success" %}#2e7d32{% else %}#c62828{% endif %};margin-bottom:20px}
+      a.btn{display:inline-block;margin-top:25px;background:#2196f3;color:#fff;
+            padding:10px 28px;border-radius:4px;text-decoration:none}
+    </style>
+   <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for(let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+</head>
+<body>
+    {% csrf_token %}
+  <div class="box">
+      <h1>{{ title }}</h1>
+      <p>{{ message }}</p>
+      <a class="btn" href="{% url button_url %}">{{ button_text }}</a>
+  </div>
+</body>
+</html>
